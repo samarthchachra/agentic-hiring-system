@@ -1,0 +1,70 @@
+SAMARTH CHACHRA
+
+Email: samarth@example.com
+Phone: +91 9876543210
+
+PROFESSIONAL SUMMARY
+
+AI Engineer with experience in building LLM-powered applications, multi-agent systems, recommendation engines, and data platforms. Skilled in Python, FastAPI, LangGraph, PostgreSQL, MongoDB, Redis, Docker, and OpenAI APIs.
+
+TECHNICAL SKILLS
+
+Python
+FastAPI
+LangGraph
+LangChain
+PostgreSQL
+MongoDB
+Redis
+Docker
+AWS
+OpenAI
+Git
+Pandas
+
+WORK EXPERIENCE
+
+Data Analyst Intern | Let's Try
+Jan 2025 - Present
+
+- Developed sales and campaign analytics dashboards using Streamlit and PostgreSQL.
+- Built automated Zepto product scraping pipeline using Selenium.
+- Designed recommendation engine using content-based filtering and popularity-based ranking.
+- Integrated Typesense search engine for product discovery.
+- Built FastAPI backend services for recommendation APIs.
+
+PROJECTS
+
+Autonomous Hiring Operating System
+
+- Designed and developed a multi-agent hiring platform.
+- Automated job creation, resume analysis, candidate matching, interview generation, and hiring workflows.
+- Built using LangGraph, FastAPI, PostgreSQL, MongoDB, Redis, ChromaDB, and OpenAI.
+
+Technologies:
+LangGraph, FastAPI, PostgreSQL, MongoDB, Redis, ChromaDB, OpenAI
+
+AI Research Assistant
+
+- Built an autonomous research assistant capable of web search, summarization, and report generation.
+- Implemented RAG architecture with vector search and citation support.
+
+Technologies:
+LangChain, OpenAI, ChromaDB, FastAPI
+
+Recommendation Engine Platform
+
+- Developed recommendation system supporting popularity-based, content-based, and frequently-bought-together recommendations.
+- Built user interaction tracking and embedding pipelines.
+
+Technologies:
+Python, MongoDB, PostgreSQL, Redis
+
+EDUCATION
+
+Bachelor of Technology in Computer Science
+
+CERTIFICATIONS
+
+AWS Cloud Practitioner
+Generative AI with Large Language Models
