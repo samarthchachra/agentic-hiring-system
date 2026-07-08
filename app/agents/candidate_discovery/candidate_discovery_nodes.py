@@ -1,9 +1,11 @@
-from langchain_core.messages import SystemMessage
-
+from langchain_core.messages import SystemMessage,ToolMessage
+from ast import literal_eval
 from app.agents.candidate_discovery.candidate_discovery_state import DiscoveryState
-from app.services.mistral_service import llm
+from app.agents.hiring.hiring_state import HiringState
+from app.services.llm.mistral_service import llm
 
-from app.agents.candidate_discovery.candidate_discovery_tools import semantic_candidate_search,get_applications,get_candidate,get_job
+
+from app.agents.candidate_discovery.candidate_discovery_tools import get_applications,get_candidate,get_job,discover_candidates
 
 SYSTEM_PROMPT = """
 You are the Candidate Discovery Agent of an Autonomous Hiring Operating System.
@@ -32,18 +34,18 @@ Guidelines:
 6. Base every answer only on retrieved data.
 """
 
-tools = [
-    get_job,
-    get_applications,
-    get_candidate,
-    semantic_candidate_search,
-]
+
+tools = [get_job,
+        get_applications,
+        get_candidate,
+        discover_candidates,
+    ]
 
 llm_with_tools = llm.bind_tools(tools)
 
 
 def discovery_node(
-    state: DiscoveryState,
+    state: HiringState,
 ):
 
     messages = [
@@ -60,8 +62,37 @@ def discovery_node(
         "messages": [response]
     }
 
-tools = [get_job,
-        get_applications,
-        get_candidate,
-        semantic_candidate_search,
-    ]
+
+
+def update_discovery_state_node(
+    state: HiringState,
+):
+    """
+    Updates HiringState after discover_candidates tool executes.
+    """
+
+    message = state["messages"][-1]
+
+    # Ignore non-tool messages
+    if not isinstance(message, ToolMessage):
+        return {}
+
+    # Ignore other tools
+    if message.name != "discover_candidates":
+        return {}
+
+    result = message.content
+
+    if isinstance(result, str):
+        result = literal_eval(result)
+
+    return {
+        "recommended_candidates": result.get(
+            "recommended_candidates",
+            [],
+        ),
+        "candidate_ids": result.get(
+            "recommended_candidates",
+            [],
+        ),
+    }

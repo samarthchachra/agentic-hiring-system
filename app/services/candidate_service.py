@@ -12,7 +12,7 @@ from app.services.resume_document_create_service import (
     resumeDocumentCreator,
 )
 
-from app.services.vector_service import (
+from app.services.vector.vector_service import (
     VectorService,
 )
 

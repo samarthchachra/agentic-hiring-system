@@ -1,5 +1,5 @@
 from app.prompts.resume_analysis_prompt import RESUME_ANALYSIS_PROMPT
-from app.services.groq_service import llm
+from app.services.llm.groq_service import llm
 from app.schemas.candidate_schema import CandidateKnowledge
 
 from langchain_core.prompts import ChatPromptTemplate

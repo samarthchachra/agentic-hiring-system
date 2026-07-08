@@ -3,8 +3,9 @@ from langchain_core.tools import tool
 from typing import Literal
 from app.database.postgres import SessionLocal
 from app.repositories.application_repository import ApplicationRepository
-
+from app.services.hiring_workflow_service import HiringWorkflowService
 application_repo = ApplicationRepository()
+workflow_service = HiringWorkflowService()
 
 @tool
 def get_application(
@@ -127,3 +128,23 @@ def get_candidates_with_status(
     finally:
         db.close()
 
+
+# @tool
+# def get_hiring_session(
+#     session_id:int,
+# ):
+#     """
+#     Retrieve the current hiring workflow session.
+#     """
+#     db=SessionLocal()
+#     try:
+#         return(
+#             workflow_service.get_state(
+#                 db=db,
+#                 session_id=session_id
+#             )
+#         )
+#     finally:
+#         db.close()
+
+    

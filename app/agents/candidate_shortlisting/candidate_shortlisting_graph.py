@@ -6,6 +6,7 @@ from langgraph.prebuilt import tools_condition
 from .candidate_shortlisting_state import (
     CandidateShortlistingState,
 )
+from app.agents.hiring.hiring_state import HiringState
 
 from .candidate_shortlisting_nodes import (
     chatbot,
@@ -13,7 +14,7 @@ from .candidate_shortlisting_nodes import (
 )
 
 builder = StateGraph(
-    CandidateShortlistingState
+    HiringState
 )
 
 builder.add_node(

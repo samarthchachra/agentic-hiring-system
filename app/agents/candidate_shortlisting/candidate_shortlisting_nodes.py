@@ -1,6 +1,6 @@
 from langchain_core.messages import SystemMessage
 
-from app.services.mistral_service import llm
+from app.services.llm.mistral_service import llm
 
 
 from .candidate_shortlisting_tools import (

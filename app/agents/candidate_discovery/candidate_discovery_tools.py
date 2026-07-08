@@ -3,8 +3,9 @@ from langchain_core.tools import tool
 from app.database.postgres import SessionLocal
 from app.database.dependencies import get_db
 
-from app.services.vector_service import (
-    VectorService,
+
+from app.services.discovery_service import (
+    DiscoveryService,
 )
 
 from app.repositories.application_repository import (
@@ -26,6 +27,8 @@ candidate_repo = (
     CandidateRepository()
 )
 job_repo = JobRepository()
+
+discovery_service = DiscoveryService()
 
 
 @tool
@@ -115,34 +118,22 @@ def get_job(job_id: int):
 
 
 @tool
-def semantic_candidate_search(
+def discover_candidates(
     job_id: int,
-    candidate_ids: list[int],
     top_k: int = 20,
 ):
     """
-    Retrieve the most semantically relevant candidates
-    for a job.
+    Discover the most relevant candidates for a job.
+    This performs semantic retrieval.
     """
-
     db = SessionLocal()
 
     try:
 
-        job = job_repo.get_job(
-            db,
-            job_id,
-        )
-
-        if not job:
-
-            return []
-
         return (
-            VectorService
-            .semantic_candidate_search(
-                query=job.job_description,
-                candidate_ids=candidate_ids,
+            discovery_service.discover_candidates(
+                db=db,
+                job_id=job_id,
                 top_k=top_k,
             )
         )

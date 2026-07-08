@@ -19,6 +19,7 @@ class DiscoveryRequest(BaseModel):
 
 
 class DiscoveryResponse(BaseModel):
+    session_id: int | None = None
     response: str
 
 

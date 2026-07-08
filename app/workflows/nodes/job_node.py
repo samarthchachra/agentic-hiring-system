@@ -1,5 +1,5 @@
 from app.agents.job_agent import JobAgent
-from app.services.vector_service import VectorService
+from app.services.vector.vector_service import VectorService
 from app.repositories.job_repository import JobRepository
 from app.database.dependencies import get_db
 job_agent = JobAgent()

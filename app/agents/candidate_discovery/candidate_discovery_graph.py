@@ -9,14 +9,16 @@ from langgraph.prebuilt import (
 from app.agents.candidate_discovery.candidate_discovery_state import (
     DiscoveryState,
 )
+from app.agents.hiring.hiring_state import HiringState
 
 from app.agents.candidate_discovery.candidate_discovery_nodes import (
     discovery_node,
+    update_discovery_state_node,
     tools,
 )
 
 builder = StateGraph(
-    DiscoveryState
+    HiringState
 )
 
 # Nodes
@@ -28,6 +30,11 @@ builder.add_node(
 builder.add_node(
     "tools",
     ToolNode(tools),
+)
+
+builder.add_node(
+    "update_state",
+    update_discovery_state_node,
 )
 
 # Edges
@@ -47,9 +54,13 @@ builder.add_conditional_edges(
 
 builder.add_edge(
     "tools",
-    "agent",
+    "update_state",
 )
 
+builder.add_edge(
+    "update_state",
+    "agent",
+)
 
 candidate_discovery_graph = (
     builder.compile()

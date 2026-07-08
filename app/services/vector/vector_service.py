@@ -1,5 +1,5 @@
 import uuid
-from app.services.embedding_service import embedding_model
+from app.services.vector.embedding_service import embedding_model
 from app.vectorstore.chroma import jobs_collection,candidate_collection
 
 class VectorService:
